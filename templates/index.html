@@ -1,0 +1,49 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Risk & Alert Dashboard — Bangladesh</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-normalize/modern-normalize.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Risk & Alert Dashboard — Bangladesh</h1>
+    <div class="controls">
+      <label>Alert threshold: <input id="threshold" type="range" min="0" max="100" value="60"></label>
+      <button id="reload">Reload Models</button>
+    </div>
+  </header>
+  <main class="grid">
+    <section class="card map-card">
+      <h2>Field Map</h2>
+      <div id="map"></div>
+    </section>
+
+    <section class="card charts-card">
+      <h2>Risk Time-series</h2>
+      <canvas id="lineChart" height="160"></canvas>
+      <h3>Category Radar</h3>
+      <canvas id="radarChart" height="140"></canvas>
+    </section>
+
+    <section class="card charts-card-2">
+      <h2>Stacked Area (Aggregate Risk)</h2>
+      <canvas id="stackChart" height="140"></canvas>
+      <h3>Heatmap Summary</h3>
+      <canvas id="heatCanvas" height="140"></canvas>
+    </section>
+
+    <section class="card table-card">
+      <h2>Recent Alerts</h2>
+      <ul id="alerts"></ul>
+    </section>
+  </main>
+  <script src="/static/main.js"></script>
+</body>
+</html>
